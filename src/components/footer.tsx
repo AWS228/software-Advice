@@ -1,0 +1,62 @@
+import Link from "next/link";
+import React from "react";
+
+function Footer() {
+  return (
+    <footer id="footer">
+      <div className="container">
+        <div className="logo">
+          <Link href="/">
+            <img src="images/logo.png" />
+          </Link>
+        </div>
+        <div className="row">
+          <div className="col-lg-6">
+            <h6>Quick Links</h6>
+            <ul className="quick-links">
+              <li>
+                <Link href="/">Home</Link>
+              </li>
+              <li>
+                <Link href="#ContactUs">Let’s Connect</Link>
+              </li>
+            </ul>
+          </div>
+          <div className="col-lg-6">
+            <h6>Legal</h6>
+            <ul className="quick-links">
+              <li>
+                <Link href="/privacy-policy">Privacy Policy</Link>
+              </li>
+              <li>
+                <Link href="/terms-and-conditions">Terms & Conditions</Link>
+              </li>
+            </ul>
+          </div>
+          {/* <!--            <div className="col-lg-4">-->
+<!--                <h6>Reach Us</h6>-->
+<!--                <ul className="contactList">-->
+<!--                    <li>-->
+<!--                        <div><b>Email:</b></div>-->
+<!--                        <a href="mailto:info@softwarealliance.dk">info@softwarealliance.dk</a>-->
+<!--                    </li>-->
+<!--                    <li>-->
+<!--                        <div><b>Address:</b></div>-->
+<!--                        XCOMPANYADDRESSX-->
+<!--                    </li>-->
+<!--                </ul>-->
+<!--            </div>--> */}
+        </div>
+        <div className="copyRight">
+          © Copyright <script>document.write(new Date().getFullYear())</script>{" "}
+          <Link href="/">TechBolted</Link>. All Rights Reserved
+        </div>
+        <Link href="#header" className="backToTop">
+          <i className="fal fa-angle-up "></i>{" "}
+        </Link>
+      </div>
+    </footer>
+  );
+}
+
+export default Footer;
