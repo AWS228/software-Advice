@@ -1,5 +1,4 @@
 import axios from "axios"
-import { BASE_URL } from "@/constants"
 import { toast } from "react-toastify"
 
 type METHOD_TYPES = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
@@ -23,10 +22,9 @@ const apiRequest = async (method: METHOD_TYPES, endpoint: string, data?: object,
         // const token = store.getState()?.auth?.user?.token
         // if (token)
         //     headers.authorization = `Bearer ${token}`
-        console.log('endpoint: ', `${BASE_URL}${endpoint}`)
         return await axios({
             method,
-            url: `${BASE_URL}${endpoint}`,
+            url: `${process.env.NEXT_PUBLIC_BASE_URL}${endpoint}`,
             data,
             headers,
             signal: controller?.signal
