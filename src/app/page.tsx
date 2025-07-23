@@ -45,7 +45,12 @@ export default function Home() {
               </div>
               <div className="col">
                 <div className="img-box">
-                  <Image width={250} height={250} src="/images/banner01.png" alt="#" />
+                  <Image
+                    width={250}
+                    height={250}
+                    src="/images/banner01.png"
+                    alt="#"
+                  />
                 </div>
               </div>
             </div>
@@ -71,7 +76,12 @@ export default function Home() {
               <div className="row align-items-center">
                 <div className="col-lg-6">
                   <div className="img-box p-3">
-                    <Image width={250} height={250} src="/images/img02.png" alt="#" />
+                    <Image
+                      width={250}
+                      height={250}
+                      src="/images/img02.png"
+                      alt="#"
+                    />
                   </div>
                 </div>
                 <div className="col-lg-6">
@@ -294,10 +304,11 @@ export default function Home() {
                     })}
                     onSubmit={async (values, { setSubmitting, resetForm }) => {
                       const res = await contactUs(values);
-                      if (res?.status == 200)
+                      if (res?.status == 200) {
                         toast.success("Form submitted successfully");
+                        resetForm();
+                      }
                       setSubmitting(false);
-                      resetForm();
                     }}
                   >
                     {({ isSubmitting }) => (
