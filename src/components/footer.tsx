@@ -3,7 +3,6 @@ import Link from "next/link";
 import React from "react";
 
 function Footer() {
-  console.log('this')
   return (
     <footer id="footer">
       <div className="container">
