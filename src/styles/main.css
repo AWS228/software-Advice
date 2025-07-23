@@ -21131,7 +21131,7 @@ fieldset .inputBox textarea {
 }
 form .inputBox textarea,
 fieldset .inputBox textarea {
-  height: 290px;
+  height: 290px !important;
   line-height: 20px;
 }
 form .inputBox label,
@@ -21476,11 +21476,6 @@ img.ful-width {
   display: block;
   height: 100%;
   color: #f08e80;
-}
-.logo img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 .contactList {

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
@@ -7,7 +8,7 @@ function Footer() {
       <div className="container">
         <div className="logo">
           <Link href="/">
-            <img src="images/logo.png" />
+            <Image width={200} height={200} alt="logo" src="/images/logo.png" />
           </Link>
         </div>
         <div className="row">
@@ -38,7 +39,7 @@ function Footer() {
 <!--                <ul className="contactList">-->
 <!--                    <li>-->
 <!--                        <div><b>Email:</b></div>-->
-<!--                        <a href="mailto:info@softwarealliance.dk">info@softwarealliance.dk</a>-->
+<!--                        <Link href="mailto:info@softwarealliance.dk">info@softwarealliance.dk</Link>-->
 <!--                    </li>-->
 <!--                    <li>-->
 <!--                        <div><b>Address:</b></div>-->

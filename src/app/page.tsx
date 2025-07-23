@@ -2,6 +2,12 @@
 
 import { useEffect } from "react";
 import Aos from "aos";
+import { Formik, Form, Field, ErrorMessage } from "formik";
+import * as Yup from "yup";
+import { contactUs } from "@/api/common";
+import { toast } from "react-toastify";
+import Link from "next/link";
+import Image from "next/image";
 
 export default function Home() {
   useEffect(function () {
@@ -14,7 +20,7 @@ export default function Home() {
         <div className="banner">
           <div
             className="bannerHolder bgGradient parallex"
-            style={{ backgroundImage: "url(images/banner01-1.png)" }}
+            style={{ backgroundImage: "url(/images/banner01-1.png)" }}
           >
             <div className="container" data-aos="flip-up">
               <div className="col">
@@ -39,7 +45,7 @@ export default function Home() {
               </div>
               <div className="col">
                 <div className="img-box">
-                  <img src="images/banner01.png" alt="#" />
+                  <Image width={250} height={250} src="/images/banner01.png" alt="#" />
                 </div>
               </div>
             </div>
@@ -52,9 +58,9 @@ export default function Home() {
                 market dominance, we 2019re your tech partner for speed,
                 efficiency, and results. See why we stand out here!
               </p>
-              <a href="#ContactUs" className="btn">
+              <Link href="#ContactUs" className="btn">
                 Learn more
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -65,7 +71,7 @@ export default function Home() {
               <div className="row align-items-center">
                 <div className="col-lg-6">
                   <div className="img-box p-3">
-                    <img src="images/img02.png" alt="#" />
+                    <Image width={250} height={250} src="/images/img02.png" alt="#" />
                   </div>
                 </div>
                 <div className="col-lg-6">
@@ -116,15 +122,15 @@ export default function Home() {
                     <h5>Web & Mobile Development</h5>
                     <p>
                       Your vision meets our technical magic to craft fast,
-                      beautiful, and intuitive platforms that don't just
+                      beautiful, and intuitive platforms that don&apos;t just
                       function flawlessly, but feel like a natural extension of
                       your brand. From the first click to the final conversion,
                       we engineer every interaction to delight users and drive
                       results.
                     </p>
-                    <a href="#ContactUs" className="btn">
+                    <Link href="#ContactUs" className="btn">
                       Learn More
-                    </a>
+                    </Link>
                   </div>
                 </div>
                 <div className="col-lg-4">
@@ -136,9 +142,9 @@ export default function Home() {
                       Shopify to create shopping experiences that feel
                       effortless 2014and drive serious revenue.
                     </p>
-                    <a href="#ContactUs" className="btn">
+                    <Link href="#ContactUs" className="btn">
                       Learn More
-                    </a>
+                    </Link>
                   </div>
                 </div>
                 <div className="col-lg-4">
@@ -150,9 +156,9 @@ export default function Home() {
                       transparent systems that put trust back into digital
                       transactions.
                     </p>
-                    <a href="#ContactUs" className="btn">
+                    <Link href="#ContactUs" className="btn">
                       Learn More
-                    </a>
+                    </Link>
                   </div>
                 </div>
                 <div className="col-lg-4">
@@ -163,9 +169,9 @@ export default function Home() {
                       intuitive CMS platforms that let you update content with
                       ease 2014no tech headaches required.
                     </p>
-                    <a href="#ContactUs" className="btn">
+                    <Link href="#ContactUs" className="btn">
                       Learn More
-                    </a>
+                    </Link>
                   </div>
                 </div>
                 <div className="col-lg-4">
@@ -176,9 +182,9 @@ export default function Home() {
                       partners into profit. We create systems that make scaling
                       your reach (and revenue) effortless.
                     </p>
-                    <a href="#ContactUs" className="btn">
+                    <Link href="#ContactUs" className="btn">
                       Learn More
-                    </a>
+                    </Link>
                   </div>
                 </div>
                 <div className="col-lg-4">
@@ -189,9 +195,9 @@ export default function Home() {
                       We combine data and creativity to attract your ideal
                       customers 2014and keep them engaged
                     </p>
-                    <a href="#ContactUs" className="btn">
+                    <Link href="#ContactUs" className="btn">
                       Learn More
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -206,7 +212,7 @@ export default function Home() {
                 <p>
                   At DevDoc, the key to successful marketing lies in
                   understanding your audience and <br /> delivering targeted
-                  strategies. Here's how we do it:
+                  strategies. Here&apos;s how we do it:
                 </p>
               </div>
               <ul className="processList">
@@ -271,76 +277,119 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="col-lg-12">
-                  <form
-                    className="contactForm row"
-                    id="contactForm"
-                    action="https://www.techbolted.com/validation"
-                    method="post"
+                  <Formik
+                    initialValues={{
+                      name: "",
+                      email: "",
+                      subject: "",
+                      message: "",
+                    }}
+                    validationSchema={Yup.object({
+                      name: Yup.string().required("Name is required"),
+                      email: Yup.string()
+                        .email("Invalid email address")
+                        .required("Email is required"),
+                      subject: Yup.string().required("Subject is required"),
+                      message: Yup.string().required("Message is required"),
+                    })}
+                    onSubmit={async (values, { setSubmitting, resetForm }) => {
+                      const res = await contactUs(values);
+                      if (res?.status == 200)
+                        toast.success("Form submitted successfully");
+                      setSubmitting(false);
+                      resetForm();
+                    }}
                   >
-                    <div className="form-group col-md-6">
-                      <div className="inputBox">
-                        <label>Name</label>
-                        <input
-                          type="text"
-                          className="form-control"
-                          placeholder="Enter Name"
-                          name="name"
-                          required
-                        />
-                        <div className="iconBox">
-                          <i className="fal fa-user"></i>
+                    {({ isSubmitting }) => (
+                      <Form className="contactForm row" id="contactForm">
+                        <div className="form-group col-md-6">
+                          <div className="inputBox">
+                            <label>Name</label>
+                            <Field
+                              type="text"
+                              className="form-control"
+                              placeholder="Enter Name"
+                              name="name"
+                            />
+                            <div className="iconBox">
+                              <i className="fal fa-user"></i>
+                            </div>
+                            <ErrorMessage
+                              name="name"
+                              component="div"
+                              className="text-danger small mt-1"
+                            />
+                          </div>
                         </div>
-                      </div>
-                    </div>
-                    <div className="form-group col-md-6">
-                      <div className="inputBox">
-                        <label>Email</label>
-                        <input
-                          type="email"
-                          className="form-control"
-                          placeholder="Enter Email"
-                          name="email"
-                          required
-                        />
-                        <div className="iconBox">
-                          <i className="fal fa-envelope-open"></i>
+                        <div className="form-group col-md-6">
+                          <div className="inputBox">
+                            <label>Email</label>
+                            <Field
+                              type="email"
+                              className="form-control"
+                              placeholder="Enter Email"
+                              name="email"
+                            />
+                            <div className="iconBox">
+                              <i className="fal fa-envelope-open"></i>
+                            </div>
+                            <ErrorMessage
+                              name="email"
+                              component="div"
+                              className="text-danger small mt-1"
+                            />
+                          </div>
                         </div>
-                      </div>
-                    </div>
-                    <div className="form-group col-md-12">
-                      <div className="inputBox">
-                        <label>Subject</label>
-                        <input
-                          type="text"
-                          className="form-control"
-                          placeholder="Enter Subject"
-                          name="subject"
-                          required
-                        />
-                        <div className="iconBox">
-                          <i className="fal fa-heading"></i>
+                        <div className="form-group col-md-12">
+                          <div className="inputBox">
+                            <label>Subject</label>
+                            <Field
+                              type="text"
+                              className="form-control"
+                              placeholder="Enter Subject"
+                              name="subject"
+                            />
+                            <div className="iconBox">
+                              <i className="fal fa-heading"></i>
+                            </div>
+                            <ErrorMessage
+                              name="subject"
+                              component="div"
+                              className="text-danger small mt-1"
+                            />
+                          </div>
                         </div>
-                      </div>
-                    </div>
-                    <div className="form-group col-md-12">
-                      <div className="inputBox">
-                        <label>Message</label>
-                        <textarea
-                          placeholder="Enter Message"
-                          name="message"
-                          required
-                        ></textarea>
-                        <div className="iconBox">
-                          <i className="fal fa-pencil"></i>
+                        <div className="form-group col-md-12">
+                          <div className="inputBox">
+                            <label>Message</label>
+                            <Field
+                              as="textarea"
+                              className="form-control"
+                              placeholder="Enter Message"
+                              name="message"
+                            />
+                            <div className="iconBox">
+                              <i className="fal fa-pencil"></i>
+                            </div>
+                            <ErrorMessage
+                              name="message"
+                              component="div"
+                              className="text-danger small mt-1"
+                            />
+                          </div>
                         </div>
-                      </div>
-                    </div>
-                    <div className="form-group col-md-12 d-flex justify-content-center mt-3">
-                        <button type="submit" className="btn col-4 ">
-                          Submit
-                        </button>
-                    </div>
-                  </form>
+                        <div className="form-group col-md-12 d-flex justify-content-center mt-3">
+                          <button
+                            type="submit"
+                            className="btn col-4"
+                            disabled={isSubmitting}
+                          >
+                            {isSubmitting ? "Submitting..." : "Submit"}
+                          </button>
+                        </div>
+                      </Form>
+                    )}
+                  </Formik>
                 </div>
               </div>
             </div>
@@ -385,9 +434,9 @@ export default function Home() {
                 <button type="button" className="btn" data-bs-dismiss="modal">
                   Close
                 </button>
-                <a href="https://www.techbolted.com" className="btn border">
+                <Link href="https://www.techbolted.com" className="btn border">
                   Back To Homepage
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -434,9 +483,9 @@ export default function Home() {
                 <button type="button" className="btn" data-bs-dismiss="modal">
                   Close
                 </button>
-                <a href="https://www.techbolted.com/" className="btn border">
+                <Link href="https://www.techbolted.com/" className="btn border">
                   Back To Homepage
-                </a>
+                </Link>
               </div>
             </div>
           </div>

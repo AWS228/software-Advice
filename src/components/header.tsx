@@ -1,3 +1,5 @@
+import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
 function Header() {
@@ -5,45 +7,45 @@ function Header() {
     <>
       <div className="animHolder">
         <div className="snowflake">
-          <img src="images/anim1.png" />
+          <Image width={100} height={100} alt={'floating-icon'} src="/images/anim1.png" />
         </div>
         <div className="snowflake">
-          <img src="images/anim2.png" />
+          <Image width={100} height={100} alt={'floating-icon'} src="/images/anim2.png" />
         </div>
         <div className="snowflake">
-          <img src="images/anim4.svg" />
+          <Image width={100} height={100} alt={'floating-icon'} src="/images/anim4.svg" />
         </div>
         <div className="snowflake">
-          <img src="images/anim5.svg" />
+          <Image width={100} height={100} alt={'floating-icon'} src="/images/anim5.svg" />
         </div>
         <div className="snowflake">
-          <img src="images/anim6.svg" />
+          <Image width={100} height={100} alt={'floating-icon'} src="/images/anim6.svg" />
         </div>
         <div className="snowflake">
-          <img src="images/anim7.svg" />
+          <Image width={100} height={100} alt={'floating-icon'} src="/images/anim7.svg" />
         </div>
         <div className="snowflake">
-          <img src="images/anim8.svg" />
+          <Image width={100} height={100} alt={'floating-icon'} src="/images/anim8.svg" />
         </div>
         <div className="snowflake">
-          <img src="images/anim9.svg" />
+          <Image width={100} height={100} alt={'floating-icon'} src="/images/anim9.svg" />
         </div>
         <div className="snowflake">
-          <img src="images/anim10.svg" />
+          <Image width={100} height={100} alt={'floating-icon'} src="/images/anim10.svg" />
         </div>
       </div>
       <header id="header">
         <div className="container">
           <div className="logo">
-            <a href="/">
-              <img src="images/logo-h.png" />
-            </a>
+            <Link href="/">
+              <Image width={200} height={200} alt={'floating-icon'} src="/images/logo-h.png" />
+            </Link>
           </div>
           {/* <!--        <nav id="nav">-->
-<!--            <a href="#" className="nav-opener"><i className="fal fa-close"></i> </a>-->
+<!--            <Link href="#" className="nav-opener"><i className="fal fa-close"></i> </Link>-->
 <!--            <ul>-->
-<!--                <li><a href="index.php">Home</a></li>-->
-<!--                <li><a href="#ContactUs">Let's Connect</a></li>-->
+<!--                <li><Link href="index.php">Home</Link></li>-->
+<!--                <li><Link href="#ContactUs">Let's Connect</Link></li>-->
 <!--            </ul>-->
 <!--            <div className="blobAnim">-->
 <!--                <div className="blob-btn">-->
@@ -69,10 +71,10 @@ function Header() {
 <!--            </div>-->
 <!--        </nav>--> */}
           <div className="rightCol">
-            <a href="#ContactUs" className="btn">
-              Let's Connect
-            </a>
-            {/* <!-- <a href="#" className="btn border">Let’s Connect</a>--> */}
+            <Link href="#ContactUs" className="btn">
+              Let&apos;s Connect
+            </Link>
+            {/* <!-- <Link href="#" className="btn border">Let’s Connect</Link>--> */}
           </div>
         </div>
       </header>

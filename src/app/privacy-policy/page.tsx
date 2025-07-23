@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import React from 'react'
 
 function page() {
@@ -54,7 +55,7 @@ function page() {
                     <p>Our website may contain links to external websites. We are not responsible for their privacy practices or content.</p>
                     <h3><strong>7. Changes to This Policy</strong></h3>
                     <p>We may update this Privacy Policy periodically. Please check this page to stay informed about how we protect your information.</p>
-                    <p><strong>Contact Us:</strong><br /> If you have any questions or concerns about this Privacy Policy, please email us at <a href="mailto:info@techbolted.com"><strong>info@techbolted.com </strong></a></p>
+                    <p><strong>Contact Us:</strong><br /> If you have any questions or concerns about this Privacy Policy, please email us at <Link href="mailto:info@techbolted.com"><strong>info@techbolted.com </strong></Link></p>
                 </div>
             </section>
         </main>
