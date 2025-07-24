@@ -8,7 +8,6 @@ import { contactUs } from "@/api/common";
 import { toast } from "react-toastify";
 import Link from "next/link";
 import Image from "next/image";
-import "../styles/main.css";
 
 export default function Home() {
   useEffect(function () {
