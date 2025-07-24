@@ -13,7 +13,7 @@ function Footer() {
         </div>
         <div className="row">
           <div className="col-lg-6">
-            <h6>Quick Links</h6>
+            <h3>Quick Links</h3>
             <ul className="quick-links">
               <li>
                 <Link href="/">Home</Link>
@@ -24,7 +24,7 @@ function Footer() {
             </ul>
           </div>
           <div className="col-lg-6">
-            <h6>Legal</h6>
+            <h3>Legal</h3>
             <ul className="quick-links">
               <li>
                 <Link href="/privacy-policy">Privacy Policy</Link>
@@ -35,7 +35,7 @@ function Footer() {
             </ul>
           </div>
           {/* <!--            <div className="col-lg-4">-->
-<!--                <h6>Reach Us</h6>-->
+<!--                <h3>Reach Us</h3>-->
 <!--                <ul className="contactList">-->
 <!--                    <li>-->
 <!--                        <div><b>Email:</b></div>-->
@@ -52,7 +52,7 @@ function Footer() {
           © Copyright <script>document.write(new Date().getFullYear())</script>{" "}
           <Link href="/">TechBolted</Link>. All Rights Reserved
         </div>
-        <Link href="#header" className="backToTop">
+        <Link href="#header" className="backToTop" aria-label="Back to top">
           <i className="fal fa-angle-up "></i>{" "}
         </Link>
       </div>

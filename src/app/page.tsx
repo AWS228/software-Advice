@@ -129,7 +129,7 @@ export default function Home() {
               <div className="row colList waveList text-center">
                 <div className="col-lg-4">
                   <div className="box">
-                    <h5>Web & Mobile Development</h5>
+                    <h3>Web & Mobile Development</h3>
                     <p>
                       Your vision meets our technical magic to craft fast,
                       beautiful, and intuitive platforms that don&apos;t just
@@ -145,7 +145,7 @@ export default function Home() {
                 </div>
                 <div className="col-lg-4">
                   <div className="box">
-                    <h5>E-Commerce Solutions</h5>
+                    <h3>E-Commerce Solutions</h3>
                     <p>
                       Turn browsers into buyers with online stores built for
                       speed and sales. We integrate powerful platforms like
@@ -159,7 +159,7 @@ export default function Home() {
                 </div>
                 <div className="col-lg-4">
                   <div className="box">
-                    <h5>Blockchain Development</h5>
+                    <h3>Blockchain Development</h3>
                     <p>
                       Beyond the hype, we build real blockchain solutions
                       2014secure smart contracts, decentralized apps, and
@@ -173,7 +173,7 @@ export default function Home() {
                 </div>
                 <div className="col-lg-4">
                   <div className="box">
-                    <h5>Custom CMS Development</h5>
+                    <h3>Custom CMS Development</h3>
                     <p>
                       Tired of wrestling with clunky content systems? We build
                       intuitive CMS platforms that let you update content with
@@ -186,7 +186,7 @@ export default function Home() {
                 </div>
                 <div className="col-lg-4">
                   <div className="box">
-                    <h5>Affiliate Systems</h5>
+                    <h3>Affiliate Systems</h3>
                     <p>
                       Grow your tribe with affiliate platforms designed to turn
                       partners into profit. We create systems that make scaling
@@ -199,7 +199,7 @@ export default function Home() {
                 </div>
                 <div className="col-lg-4">
                   <div className="box">
-                    <h5>Digital Marketing</h5>
+                    <h3>Digital Marketing</h3>
                     <p>
                       Cut through the noise with marketing that actually works.
                       We combine data and creativity to attract your ideal
@@ -229,7 +229,7 @@ export default function Home() {
                 <li>
                   <div className="box">
                     <div className="description">
-                      <h5>Discovery & Strategy</h5>
+                      <h3>Discovery & Strategy</h3>
                       <p>
                         Understanding your vision and setting clear objectives.
                       </p>
@@ -239,7 +239,7 @@ export default function Home() {
                 <li>
                   <div className="box">
                     <div className="description">
-                      <h5>Design & Development</h5>
+                      <h3>Design & Development</h3>
                       <p>
                         Creating user-centric designs and developing robust
                         solutions.
@@ -250,7 +250,7 @@ export default function Home() {
                 <li>
                   <div className="box">
                     <div className="description">
-                      <h5>Testing & Quality Assurance</h5>
+                      <h3>Testing & Quality Assurance</h3>
                       <p>
                         Guaranteeing reliability, speed, and protection with
                         thorough quality checks.
@@ -261,7 +261,7 @@ export default function Home() {
                 <li>
                   <div className="box">
                     <div className="description">
-                      <h5>Launch & Support</h5>
+                      <h3>Launch & Support</h3>
                       <p>
                         Deploying your solution and providing ongoing support
                         for continuous improvement.
@@ -315,7 +315,7 @@ export default function Home() {
                       <Form className="contactForm row" id="contactForm">
                         <div className="form-group col-md-6">
                           <div className="inputBox">
-                            <label>Name</label>
+                            <label htmlFor={'name'}>Name</label>
                             <Field
                               type="text"
                               className="form-control"
@@ -334,7 +334,7 @@ export default function Home() {
                         </div>
                         <div className="form-group col-md-6">
                           <div className="inputBox">
-                            <label>Email</label>
+                            <label htmlFor={'email'}>Email</label>
                             <Field
                               type="email"
                               className="form-control"
@@ -353,7 +353,7 @@ export default function Home() {
                         </div>
                         <div className="form-group col-md-12">
                           <div className="inputBox">
-                            <label>Subject</label>
+                            <label htmlFor={'subject'}>Subject</label>
                             <Field
                               type="text"
                               className="form-control"
@@ -372,7 +372,7 @@ export default function Home() {
                         </div>
                         <div className="form-group col-md-12">
                           <div className="inputBox">
-                            <label>Message</label>
+                            <label htmlFor={'message'}>Message</label>
                             <Field
                               as="textarea"
                               className="form-control"
@@ -392,7 +392,7 @@ export default function Home() {
                         <div className="form-group col-md-12 d-flex justify-content-center mt-3">
                           <button
                             type="submit"
-                            className="btn col-4"
+                            className="btn col-8 col-md-6 col-lg-4"
                             disabled={isSubmitting}
                           >
                             {isSubmitting ? "Submitting..." : "Submit"}
