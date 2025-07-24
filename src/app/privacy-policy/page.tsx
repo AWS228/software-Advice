@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import React from 'react'
+import "../../styles/main.css";
 
 function page() {
   return (

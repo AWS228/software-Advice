@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import "../styles/main.css";
 import "aos/dist/aos.css";
 import "react-toastify/dist/ReactToastify.css";
 import Header from "@/components/header";
