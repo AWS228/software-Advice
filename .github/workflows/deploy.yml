@@ -1,0 +1,25 @@
+name: Deploy Next.js App (Self-hosted)
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Copy Environment File
+        run: cp /var/www/html/techbolted-envs/env-web .env
+
+      - name: Install Dependencies
+        run: yarn install
+
+      - name: Build Next.js App
+        run: yarn build
+
+      - name: Restart PM2 Process
+        run: pm2 restart 1
