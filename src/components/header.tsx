@@ -72,7 +72,8 @@ function Header() {
 <!--        </nav>--> */}
           <div className="rightCol">
             <Link href="#ContactUs" className="btn">
-              Let&apos;s Connect
+              <span className="d-none d-md-inline">Let&apos;s Connect</span>
+              <span className="d-inline d-md-none">Connect</span>
             </Link>
             {/* <!-- <Link href="#" className="btn border">Let’s Connect</Link>--> */}
           </div>
