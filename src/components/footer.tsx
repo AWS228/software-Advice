@@ -13,7 +13,7 @@ function Footer() {
         </div>
         <div className="row">
           <div className="col-lg-6">
-            <h6>Quick Links</h6>
+            <h3>Quick Links</h3>
             <ul className="quick-links">
               <li>
                 <Link href="/">Home</Link>
@@ -24,7 +24,7 @@ function Footer() {
             </ul>
           </div>
           <div className="col-lg-6">
-            <h6>Legal</h6>
+            <h3>Legal</h3>
             <ul className="quick-links">
               <li>
                 <Link href="/privacy-policy">Privacy Policy</Link>
