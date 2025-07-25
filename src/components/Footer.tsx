@@ -20,7 +20,7 @@ function Footer() {
                 <Link href="/">Home</Link>
               </li>
               <li>
-                <Link href="/#ContactUs">Let’s Connect</Link>
+                <Link href="/#ContactUs">Let&apos;s Connect</Link>
               </li>
             </ul>
           </div>
