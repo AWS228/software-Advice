@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import "aos/dist/aos.css";
-import "react-toastify/dist/ReactToastify.css";
-import { ToastContainer } from "react-toastify";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import MainCssLoader from "@/components/MainCssLoader";
+import DependencyLoader from "@/components/DependencyLoader";
 
 export const metadata: Metadata = {
   title: "Techbolted",
@@ -25,8 +22,7 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
-        <ToastContainer />
-        <MainCssLoader />
+        <DependencyLoader />
       </body>
     </html>
   );
