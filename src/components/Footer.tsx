@@ -23,7 +23,7 @@ function Footer() {
               </li>
             </ul>
           </div>
-          <div className="col-lg-6">
+          <div className="col-lg-6 mt-3 mt-lg-0">
             <h3>Legal</h3>
             <ul className="quick-links">
               <li>
