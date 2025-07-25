@@ -8,6 +8,8 @@ import { contactUs } from "@/api/common";
 import { toast } from "react-toastify";
 import Link from "next/link";
 import Image from "next/image";
+import { FaRegEnvelopeOpen, FaRegUser } from "react-icons/fa";
+import { LuHeading, LuPencil } from "react-icons/lu";
 
 export default function Home() {
   useEffect(function () {
@@ -323,7 +325,7 @@ export default function Home() {
                               name="name"
                             />
                             <div className="iconBox">
-                              <i className="fal fa-user"></i>
+                              <FaRegUser />
                             </div>
                             <ErrorMessage
                               name="name"
@@ -342,7 +344,7 @@ export default function Home() {
                               name="email"
                             />
                             <div className="iconBox">
-                              <i className="fal fa-envelope-open"></i>
+                            <FaRegEnvelopeOpen />
                             </div>
                             <ErrorMessage
                               name="email"
@@ -361,7 +363,7 @@ export default function Home() {
                               name="subject"
                             />
                             <div className="iconBox">
-                              <i className="fal fa-heading"></i>
+                            <LuHeading />
                             </div>
                             <ErrorMessage
                               name="subject"
@@ -380,7 +382,7 @@ export default function Home() {
                               name="message"
                             />
                             <div className="iconBox">
-                              <i className="fal fa-pencil"></i>
+                            <LuPencil />
                             </div>
                             <ErrorMessage
                               name="message"

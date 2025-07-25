@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import { FaAngleUp } from "react-icons/fa";
 
 function Footer() {
   return (
@@ -53,7 +54,7 @@ function Footer() {
           <Link href="/">TechBolted</Link>. All Rights Reserved
         </div>
         <Link href="#header" className="backToTop" aria-label="Back to top">
-          <i className="fal fa-angle-up "></i>{" "}
+          <FaAngleUp/>
         </Link>
       </div>
     </footer>
