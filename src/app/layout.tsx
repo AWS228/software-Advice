@@ -1,5 +1,4 @@
 import "../styles/main.css";
-import 'bootstrap/dist/css/bootstrap.min.css';
 import "aos/dist/aos.css";
 import "react-toastify/dist/ReactToastify.css";
 
