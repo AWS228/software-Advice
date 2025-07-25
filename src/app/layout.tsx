@@ -1,4 +1,4 @@
-import "../styles/main.css";
+import "../styles/main.scss";
 import "aos/dist/aos.css";
 import "react-toastify/dist/ReactToastify.css";
 
