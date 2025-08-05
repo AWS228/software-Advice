@@ -313,7 +313,7 @@ export default function Home() {
                     }}
                   >
                     {({ isSubmitting }) => (
-                      <Form className="contactForm row" id="contactForm">
+                      <Form className="contactForm row" id="contactForm" autoComplete={'off'}>
                         <div className="form-group col-md-6">
                           <div className="inputBox">
                             <label htmlFor={"name"}>Name</label>
